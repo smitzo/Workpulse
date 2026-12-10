@@ -17,12 +17,15 @@ import {
 
 import type { Dashboard } from "@/types/api";
 
-const palette = ["#0ea5e9", "#14b8a6", "#f59e0b", "#ef4444", "#22c55e", "#64748b", "#e11d48", "#2563eb"];
+// Ink first, signal red second, then greys: the charts follow the Swiss palette.
+const palette = ["var(--ink)", "var(--primary)", "#8a867c", "#b9b4a8", "#5d5a54", "#d8d4ca"];
 
 type DashboardViewProps = {
   dashboard: Dashboard;
   role?: "admin" | "manager" | "employee";
 };
+
+const tooltipStyle = { background: "var(--surface)", border: "1px solid var(--rule)", borderRadius: 0, color: "var(--ink)", fontSize: 12 };
 
 function tupleData(rows: [string, number][]) {
   return rows.map(([name, value]) => ({ name, value }));
@@ -39,13 +42,16 @@ function Kpi({ label, value, accent }: { label: string; value: string | number; 
 
 export function DashboardView({ dashboard, role = "admin" }: DashboardViewProps) {
   const summary = dashboard.summary;
-  const title = role === "employee" ? "My work cockpit" : role === "manager" ? "Team command center" : "Company operating view";
+  const title = role === "employee" ? "My week" : role === "manager" ? "Team overview" : "Company overview";
   const detail =
     role === "employee"
-      ? "Track your attendance, logged hours, project focus, and recent productivity in one place."
+      ? "Your logged hours, attendance and project time."
       : role === "manager"
-      ? "See team delivery, attendance pressure, overtime, and performance signals without digging through spreadsheets."
-      : "Monitor workforce capacity, attendance reliability, project effort, and productivity across the organization.";
+      ? "Hours, attendance and overtime for your direct reports."
+      : "Hours, attendance, overtime and project effort across every department.";
+  // The busiest department is the only red bar.
+  const departmentHours = dashboard.hours_by_department.map(([, hours]) => hours);
+  const busiest = departmentHours.indexOf(Math.max(...departmentHours));
   const healthScore = Math.round((summary.avg_productivity + summary.attendance_rate) / 2);
 
   return (
@@ -67,9 +73,9 @@ export function DashboardView({ dashboard, role = "admin" }: DashboardViewProps)
 
       <div className="kpi-grid">
         <Kpi label="Hours" value={summary.total_hours} />
-        <Kpi label="Productivity" value={`${summary.avg_productivity}%`} accent="var(--primary)" />
-        <Kpi label="Attendance" value={`${summary.attendance_rate}%`} accent="var(--green)" />
-        <Kpi label="Overtime" value={summary.overtime_hours} accent="var(--amber)" />
+        <Kpi label="Productivity" value={`${summary.avg_productivity}%`} />
+        <Kpi label="Attendance" value={`${summary.attendance_rate}%`} />
+        <Kpi label="Overtime" value={summary.overtime_hours} accent={summary.overtime_hours > 0 ? "var(--red)" : undefined} />
       </div>
 
       <div className="metric-strip">
@@ -86,11 +92,11 @@ export function DashboardView({ dashboard, role = "admin" }: DashboardViewProps)
         </header>
         <ResponsiveContainer width="100%" height={310}>
           <LineChart data={tupleData(dashboard.hours_trend)}>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
+            <CartesianGrid vertical={false} stroke="var(--line)" />
             <XAxis dataKey="name" tick={{ fill: "var(--muted)", fontSize: 12 }} minTickGap={24} />
             <YAxis tick={{ fill: "var(--muted)", fontSize: 12 }} />
-            <Tooltip />
-            <Line type="monotone" dataKey="value" stroke="#2563eb" strokeWidth={3} dot={false} />
+            <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--surface-2)" }} />
+            <Line type="linear" dataKey="value" stroke="var(--ink)" strokeWidth={2} dot={{ r: 2.5, fill: "var(--ink)", strokeWidth: 0 }} />
           </LineChart>
         </ResponsiveContainer>
       </article>
@@ -101,13 +107,13 @@ export function DashboardView({ dashboard, role = "admin" }: DashboardViewProps)
         </header>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={tupleData(dashboard.hours_by_department)}>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
+            <CartesianGrid vertical={false} stroke="var(--line)" />
             <XAxis dataKey="name" tick={{ fill: "var(--muted)", fontSize: 12 }} />
             <YAxis tick={{ fill: "var(--muted)", fontSize: 12 }} />
-            <Tooltip />
-            <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+            <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--surface-2)" }} />
+            <Bar dataKey="value" radius={0}>
               {dashboard.hours_by_department.map((_, index) => (
-                <Cell key={index} fill={palette[index % palette.length]} />
+                <Cell key={index} fill={index === busiest ? "var(--primary)" : "var(--ink)"} />
               ))}
             </Bar>
           </BarChart>
@@ -120,12 +126,12 @@ export function DashboardView({ dashboard, role = "admin" }: DashboardViewProps)
         </header>
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
-            <Pie data={tupleData(dashboard.attendance_breakdown)} dataKey="value" nameKey="name" innerRadius={64} outerRadius={104} paddingAngle={3}>
+            <Pie data={tupleData(dashboard.attendance_breakdown)} dataKey="value" nameKey="name" innerRadius={70} outerRadius={104} paddingAngle={0} stroke="var(--bg)" strokeWidth={2}>
               {dashboard.attendance_breakdown.map((_, index) => (
                 <Cell key={index} fill={palette[index % palette.length]} />
               ))}
             </Pie>
-            <Tooltip />
+            <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--surface-2)" }} />
           </PieChart>
         </ResponsiveContainer>
       </article>

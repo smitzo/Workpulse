@@ -1,0 +1,484 @@
+/* Landing page: the same Swiss tokens as the app (app/globals.css). */
+
+.page {
+  --gutter: clamp(20px, 4vw, 64px);
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* ---------- Header ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 22px var(--gutter);
+  font-size: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.mark {
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+}
+
+.navLinks {
+  display: flex;
+  gap: 28px;
+  color: var(--muted);
+}
+
+.navLinks a,
+.navSignIn {
+  text-decoration: none;
+}
+
+.navLinks a:hover,
+.navSignIn:hover,
+.textLink:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.navSignIn {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  margin: 0 var(--gutter);
+  padding-top: clamp(40px, 7vh, 88px);
+  border-top: 3px solid var(--rule);
+}
+
+.heroCopy {
+  grid-column: 1 / span 6;
+  padding-right: 24px;
+}
+
+.heroCopy h1 {
+  max-width: 13em;
+  margin: 0;
+  font-size: clamp(40px, 4.4vw, 66px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.lede {
+  max-width: 34em;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.primary,
+.roleButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 0;
+  font-weight: 600;
+}
+
+.primary {
+  min-height: 52px;
+  padding: 0 22px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 16px;
+}
+
+.primary:hover {
+  filter: brightness(0.92);
+}
+
+.textLink {
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  margin: 14px 0 0;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Timesheet figure */
+
+.sheet {
+  grid-column: 7 / span 6;
+  margin: 6px 0 0;
+}
+
+.sheet table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--rule);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sheetHead span + span {
+  color: var(--muted);
+}
+
+.sheet th,
+.sheet td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.sheet thead th {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom-color: var(--rule);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sheet th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.sheet tbody th {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.sheet tbody th small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sheet thead .num {
+  font-family: inherit;
+}
+
+.sheet td:last-child,
+.sheet th:last-child {
+  padding-right: 0;
+}
+
+.total {
+  font-weight: 700;
+}
+
+.over {
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 700;
+}
+
+.sheet tfoot th,
+.sheet tfoot td {
+  border-top: 2px solid var(--rule);
+  border-bottom: 0;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sheet figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.overKey {
+  width: 10px;
+  height: 10px;
+  background: var(--primary);
+}
+
+/* Figures strip */
+
+.figures {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(48px, 8vh, 96px) 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.figures div {
+  padding: 14px 18px 28px;
+}
+
+.figures div:first-child {
+  padding-left: 0;
+}
+
+.figures div + div {
+  border-left: 1px solid var(--line);
+}
+
+.figures dt {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.figures dd {
+  margin: 14px 0 0;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  margin: 0 var(--gutter);
+  padding: 22px 0 88px;
+  border-top: 3px solid var(--rule);
+}
+
+.section h2 {
+  grid-column: 1 / span 3;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.records {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.records li {
+  padding-top: 4px;
+}
+
+.index {
+  display: block;
+  color: var(--primary);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.records h3,
+.roleRow h3 {
+  margin: 14px 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.records p,
+.roleRow p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.roles {
+  grid-column: 4 / -1;
+  border-top: 1px solid var(--rule);
+}
+
+.roleRow {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.roleRow h3 {
+  margin: 0;
+}
+
+.roleButton {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.roleButton:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 var(--gutter);
+  padding: 18px 0 28px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .heroCopy,
+  .sheet {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .sheet {
+    margin-top: 48px;
+  }
+
+  .section h2,
+  .records,
+  .roles {
+    grid-column: 1 / -1;
+  }
+
+  .section h2 {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav {
+    gap: 20px;
+  }
+
+  .navLinks {
+    display: none;
+  }
+
+  .sheet {
+    overflow-x: auto;
+  }
+
+  .sheet table {
+    min-width: 520px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figures div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .figures div:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .records {
+    grid-template-columns: 1fr;
+  }
+
+  .roleRow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .roleButton {
+    justify-self: start;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}

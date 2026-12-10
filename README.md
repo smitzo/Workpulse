@@ -1,7 +1,7 @@
 # WorkPulse
 
 A full-stack work management platform with a Django REST API, Postgres/Neon
-support, token authentication, retained demo data, and a polished Next.js
+support, token authentication, retained demo data, and a Next.js
 dashboard with light and dark themes.
 
 ## What It Includes
@@ -9,7 +9,7 @@ dashboard with light and dark themes.
 - Django backend with modular analytics models, services, serializers, and API views.
 - Postgres-ready configuration through `DATABASE_URL`; Neon works with `sslmode=require`.
 - Token authentication, login, signup, and three frontend-only role previews.
-- Comprehensive demo data for employees, work logs, attendance, projects, demo users, and ideal task times.
+- Demo data for employees, work logs, attendance, projects, demo users, and ideal task times.
 - Next.js frontend with dashboard KPIs, charts, reports, employee management, timesheets, attendance, filters, and theme toggle.
 - Admin, manager, and employee scoping. Admins see all data, managers see direct reports, and employees are restricted to their own records.
 - Inline editing for employee and project list views.
@@ -40,9 +40,6 @@ docs/
   API.md            REST API reference
   DEPLOYMENT.md     Neon and deployment guide
 ```
-
-The deployable product is `backend/` plus `frontend/`; the old Tkinter and
-standard-library local web prototype has been removed.
 
 ## Local Development
 

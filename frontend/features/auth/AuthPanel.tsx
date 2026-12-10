@@ -1,6 +1,6 @@
 "use client";
 
-import { ActivitySquare, BriefcaseBusiness, Info, LogIn, ShieldCheck, UserPlus, UsersRound } from "lucide-react";
+import { ActivitySquare, ArrowLeft, BriefcaseBusiness, Info, LogIn, ShieldCheck, UserPlus, UsersRound } from "lucide-react";
 import type { FormEvent } from "react";
 import { useState } from "react";
 
@@ -9,6 +9,7 @@ import type { AuthPayload } from "@/types/api";
 
 type AuthPanelProps = {
   onAuthenticated: (payload: AuthPayload) => void;
+  backHref?: string;
 };
 
 type PreviewRole = "employee" | "manager" | "admin";
@@ -19,7 +20,7 @@ function localDate() {
   return date.toISOString().slice(0, 10);
 }
 
-export function AuthPanel({ onAuthenticated }: AuthPanelProps) {
+export function AuthPanel({ onAuthenticated, backHref }: AuthPanelProps) {
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -57,12 +58,18 @@ export function AuthPanel({ onAuthenticated }: AuthPanelProps) {
   return (
     <main className="auth-screen">
       <section className="auth-hero" aria-label="WorkPulse overview">
+        {backHref && (
+          <a className="auth-back" href={backHref}>
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back to overview
+          </a>
+        )}
         <div className="brand-mark">
           <ActivitySquare size={30} />
         </div>
         <h1>WorkPulse</h1>
         <p>
-          A modern work hub for attendance, timesheets, projects, team visibility, and clean operational reports.
+          Timesheets, attendance and project hours for your team.
         </p>
       </section>
 
